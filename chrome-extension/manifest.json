@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Zeronix Maps Scraper",
+  "version": "1.0.0",
+  "description": "Extract structured data from Google Maps to Zeronix Portal",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.google.com/maps/*",
+    "http://localhost:8000/*"
+  ],
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "Zeronix Scraper"
+  },
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.google.com/maps/*"],
+      "js": ["content-maps-scraper.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
