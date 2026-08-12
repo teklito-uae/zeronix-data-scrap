@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
-import { Search, Download, Trash2, MapPin, Star, CheckCircle, XCircle, RotateCcw, ExternalLink, Phone, Globe, PlayCircle, StopCircle, Clock, Bot } from 'lucide-react'
+import { Download, Trash2, MapPin, CheckCircle, XCircle, RotateCcw, ExternalLink, Phone, Globe, PlayCircle, StopCircle, Clock, Bot } from 'lucide-react'
 import api from '../api/client'
 
 import { Button } from '../components/ui/button'

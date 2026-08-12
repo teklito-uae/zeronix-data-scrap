@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { FileText, Plus, Trash2, Bot, Sparkles, AlertCircle, Copy, Edit3, Loader2 } from 'lucide-react'
+import { FileText, Plus, Trash2, Bot, Sparkles, Edit3, Loader2 } from 'lucide-react'
 import { toast } from 'sonner'
 import api from '../api/client'
 

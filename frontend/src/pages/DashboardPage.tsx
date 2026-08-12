@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { MapPin, Target, CheckCircle, Clock, BarChart2, Mail, Phone, Globe } from 'lucide-react'
 import api from '../api/client'
 
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../components/ui/card'
+import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card'
 
 interface Stats {
   total_maps_listings: number

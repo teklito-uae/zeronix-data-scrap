@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Send, Plus, Trash2, Users, Mailbox as MailboxIcon, BarChart, FileText, CheckCircle2, AlertCircle } from 'lucide-react'
+import { Send, Plus, Trash2, Users, Mailbox as MailboxIcon, BarChart, FileText, CheckCircle2 } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { Button } from '../components/ui/button'
@@ -10,7 +10,7 @@ export default function CampaignsPage() {
   const navigate = useNavigate()
   const [campaigns, setCampaigns] = useState<any[]>([])
   const [showWizard, setShowWizard] = useState(false)
-  const [loading, setLoading] = useState(false)
+  const [, setLoading] = useState(false)
   
   // Setup data
   const [mailboxes, setMailboxes] = useState<any[]>([])
