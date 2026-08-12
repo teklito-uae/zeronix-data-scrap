@@ -1,0 +1,63 @@
+name: Build and Deploy to Production
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Build frontend
+        working-directory: frontend
+        env:
+          VITE_API_URL: ${{ secrets.VITE_API_URL }}
+        run: npm run build
+
+      - name: Assemble production branch contents
+        run: |
+          set -e
+          rm -rf /tmp/production
+          mkdir -p /tmp/production/frontend
+          mkdir -p /tmp/production/backend
+
+          # Frontend: only the built static assets
+          cp -r frontend/dist/. /tmp/production/frontend/
+
+          # Backend: source only, no venv/cache/db/env
+          cp -r backend/. /tmp/production/backend/
+          rm -rf /tmp/production/backend/venv /tmp/production/backend/.venv
+          find /tmp/production/backend -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
+          find /tmp/production/backend -name "*.db" -delete
+          rm -f /tmp/production/backend/.env
+
+      - name: Push to production branch
+        run: |
+          set -e
+          cd /tmp/production
+          git init -q
+          git checkout -q -b production
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Deploy: ${{ github.sha }}"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git push -f origin production
